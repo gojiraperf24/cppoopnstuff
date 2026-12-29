@@ -61,24 +61,12 @@ Stronk Stronk::operator*(int num){
 }
 
 Stronk &Stronk::operator+=(const Stronk& rhs){
-    char *c = new char [strlen(str)+strlen(rhs.str)+1];
-    strcpy(c, str);
-    strcat(c, rhs.str);
-    delete [] str;
-    str = c;
+    *this = *this + rhs;
     return *this;
 }
 
 Stronk &Stronk::operator*=(int num){
-    char *c = new char[strlen(str)*num+1];
-    for(int i{}; i < strlen(str); ++i){
-        for(int j{}; j< num; ++j){
-            *(c+i+j*strlen(str)) = *(str+i);
-        }
-    }
-    *(c+(strlen(str)*num)) = '\0';
-    delete [] str;
-    str = c;
+    *this = *this * num;
     return *this;
 }
 
